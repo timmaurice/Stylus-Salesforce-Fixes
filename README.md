@@ -31,11 +31,16 @@ A **Stylus** CSS extension that improves the Salesforce UI by fixing various usa
 
 ## Development & Build
 
-| Command          | Description                                      |
-| ---------------- | ------------------------------------------------ |
-| `npm run format` | Formats the `.styl` file                         |
-| `npm run build`  | Compiles the CSS and formats the `.styl` file    |
-| `npm run watch`  | Watches for changes and auto-builds the CSS file |
+| Command          | Description                                       |
+| ---------------- | ------------------------------------------------- |
+| `npm run format` | Formats the `.styl` file                          |
+| `npm run build`  | Compiles the CSS and formats the `.styl` file     |
+| `npm run watch`  | Watches for changes and auto-builds the CSS file  |
+| `npm run verify` | Checks the built CSS compiles inside Stylus       |
+
+Pushing an annotated tag (e.g. `1.0.7`) triggers the `Sync versions to tag` workflow, which
+rewrites the version in `package.json`, `package-lock.json`, `style.styl`, and `style.user.css`
+to match the tag, commits that to `main`, and moves the tag onto the new commit.
 
 ---
 

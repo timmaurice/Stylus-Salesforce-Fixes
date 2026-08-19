@@ -1,0 +1,44 @@
+name: CI
+
+# style.user.css is committed and served straight to every user via @updateURL, so main must
+# never carry a stale or broken build. The pre-commit hook is the first line of defence but is
+# local-only: it does not run for --no-verify, edits made in the GitHub web UI, or a clone that
+# never ran `npm install`. These checks do.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+env:
+  HUSKY: 0
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 20
+          cache: npm
+
+      - run: npm ci
+
+      - name: style.user.css matches style.styl
+        run: |
+          npm run build
+          if ! git diff --exit-code; then
+            echo '::error::The committed build is out of date. Run `npm run build` and commit the result.'
+            exit 1
+          fi
+
+      - name: style.user.css compiles inside the Stylus extension
+        # Guards the class of bug the build cannot see: the local compile only flattens nesting
+        # and leaves @var identifiers unresolved, so it succeeds even when the second compile
+        # that Stylus performs at install time would fail or ignore the user's settings.
+        run: npm run verify

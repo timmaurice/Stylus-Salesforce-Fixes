@@ -1,0 +1,98 @@
+name: Sync versions to tag
+
+# Pushing an annotated tag like `1.0.7` rewrites every version field in the repo to
+# match it, commits the result to main, then re-points the tag at that new commit.
+#
+# The tag has to move: the bump necessarily lands in a commit created *after* the tag
+# already exists, so without moving it the tagged tree would still hold the old version.
+#
+# Pushes use the default GITHUB_TOKEN, whose pushes do not trigger workflow runs, so
+# force-updating the tag here cannot re-trigger this workflow. The no-op guard in the
+# final step makes a re-run harmless regardless.
+
+on:
+  push:
+    tags:
+      - '[0-9]+.[0-9]+.[0-9]+'
+      - 'v[0-9]+.[0-9]+.[0-9]+'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-version-to-tag
+  cancel-in-progress: false
+
+env:
+  HUSKY: 0 # do not install git hooks; the pre-commit hook would rebuild and re-stage
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0 # need full history for the ancestry check below
+
+      - name: Resolve version from tag
+        id: tag
+        run: |
+          tag="$GITHUB_REF_NAME"
+          echo "name=$tag" >> "$GITHUB_OUTPUT"
+          echo "version=${tag#v}" >> "$GITHUB_OUTPUT"
+          echo "Tag $tag -> version ${tag#v}"
+
+      - name: Refuse to move a tag off main
+        run: |
+          tagged="$(git rev-list -n 1 '${{ steps.tag.outputs.name }}')"
+          if ! git merge-base --is-ancestor "$tagged" origin/main; then
+            echo "::error::Tagged commit $tagged is not an ancestor of main."
+            echo "::error::Moving the tag would relocate it onto an unrelated line of history."
+            exit 1
+          fi
+
+      - name: Set up Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 20
+          cache: npm
+
+      - run: npm ci
+
+      - name: Write the version everywhere
+        run: |
+          # package.json + both package-lock.json fields
+          npm version '${{ steps.tag.outputs.version }}' --no-git-tag-version --allow-same-version
+          # prebuild propagates it into style.styl's @version, then style.user.css is recompiled
+          npm run build
+
+      - name: Verify every version field matches the tag
+        run: |
+          want='${{ steps.tag.outputs.version }}'
+          status=0
+          got="$(node -p 'require("./package.json").version')"
+          [ "$got" = "$want" ] || { echo "::error::package.json is $got, want $want"; status=1; }
+          got="$(node -p 'require("./package-lock.json").version')"
+          [ "$got" = "$want" ] || { echo "::error::package-lock.json is $got, want $want"; status=1; }
+          got="$(node -p 'require("./package-lock.json").packages[""].version')"
+          [ "$got" = "$want" ] || { echo "::error::package-lock root package is $got, want $want"; status=1; }
+          for f in style.styl style.user.css; do
+            grep -qE "^@version[[:space:]]+$want\$" "$f" \
+              || { echo "::error::$f @version does not match $want"; status=1; }
+          done
+          exit $status
+
+      - name: Commit, push, and move the tag
+        run: |
+          if git diff --quiet; then
+            echo "Every version already matches ${{ steps.tag.outputs.name }}; nothing to commit."
+            exit 0
+          fi
+          git config user.name  'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit --no-verify -am 'chore(release): sync versions to ${{ steps.tag.outputs.name }}'
+          git push origin HEAD:main
+          git tag -f -a '${{ steps.tag.outputs.name }}' -m '${{ steps.tag.outputs.name }}'
+          git push --force origin 'refs/tags/${{ steps.tag.outputs.name }}'

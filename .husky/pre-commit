@@ -1,4 +1,5 @@
-npm run toc
+npx lint-staged
 npm run prebuild
 npm run build
+npm run verify
 git update-index --again
