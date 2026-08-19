@@ -23,7 +23,7 @@ A **Stylus** CSS extension that improves the Salesforce UI by fixing various usa
 
 - **Copy Original Language in Translation Workbench** – Enables copying of the original text in the translation workbench.
 - **Expanded Clickable Areas** – Makes the entire link area in the **Setup** menu clickable for easier navigation.
-- **Customizable Menu Colors** – Change the Salesforce menu colors. _(Default: [DIA](https://dia-dg.com) green)_
+- **Customizable Menu Colors** – Change the Salesforce menu colors. _(Default: [DIA](https://dia.cx) green)_
 - **Monospace Font for Formulas & Text Areas** – Enhances readability by displaying formulas and text fields in a monospace font. _(Default: true)_
 
 ## Customization

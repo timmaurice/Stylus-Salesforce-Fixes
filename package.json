@@ -33,7 +33,7 @@
   "homepage": "https://github.com/timmaurice/Stylus-Salesforce-Fixes#readme",
   "devDependencies": {
     "husky": "^9.1.7",
-    "lint-staged": "^16.1.5",
+    "lint-staged": "^16.4.0",
     "markdown-toc": "^1.2.0",
     "stylus": "^0.64.0",
     "stylus-supremacy": "^4.0.0"

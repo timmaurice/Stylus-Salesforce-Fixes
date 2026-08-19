@@ -10,12 +10,16 @@
 @license 	  	MIT
 @preprocessor   stylus
 @var color    	color-primary       	"Primary color" #BABC16
-@var color    	color-primary-light 	"Primary color light" lighten(color-primary, 65%)
 @var checkbox 	apply-monospace-styles	"Use Monospace Font for Data" 1
 @var text     	monospace-font-family "Monospace Font Family" "monospace"
 @var text     	monospace-font-size   "Monospace Font Size" "10px"
 @var text     	monospace-line-height "Monospace Line Height" "1.2"
 ==/UserStyle== */
+s('color-primary-light = lighten(color-primary, 65%)')
+
+// Emitted verbatim so Stylus derives it after substituting color-primary;
+// an @var default cannot call functions. Comments must stay below this line,
+// the formatter hoists and then drops ones placed above it.
 @-moz-document domain("lightning.force.com"), domain("sandbox.my.salesforce.com"), domain("sandbox.my.salesforce-setup.com"), domain("my.salesforce.com")
 	/*
 	 * =================================================================

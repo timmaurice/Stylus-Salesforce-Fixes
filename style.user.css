@@ -10,12 +10,12 @@
 @license 	  	MIT
 @preprocessor   stylus
 @var color    	color-primary       	"Primary color" #BABC16
-@var color    	color-primary-light 	"Primary color light" lighten(color-primary, 65%)
 @var checkbox 	apply-monospace-styles	"Use Monospace Font for Data" 1
 @var text     	monospace-font-family "Monospace Font Family" "monospace"
 @var text     	monospace-font-size   "Monospace Font Size" "10px"
 @var text     	monospace-line-height "Monospace Line Height" "1.2"
 ==/UserStyle== */
+color-primary-light = lighten(color-primary, 65%)
 @-moz-document domain("lightning.force.com"), domain("sandbox.my.salesforce.com"), domain("sandbox.my.salesforce-setup.com"), domain("my.salesforce.com") {
   .slds-nav-vertical__action:hover {
     box-shadow: inset 0.125rem 0 0 color-primary;
