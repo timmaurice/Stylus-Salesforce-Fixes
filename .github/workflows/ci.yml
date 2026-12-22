@@ -29,11 +29,14 @@ jobs:
 
       - run: npm ci
 
-      - name: style.user.css matches style.styl
+      - run: npm run lint
+
+      - name: style.user.css and tables of contents are up to date
         run: |
           npm run build
+          npm run toc
           if ! git diff --exit-code; then
-            echo '::error::The committed build is out of date. Run `npm run build` and commit the result.'
+            echo '::error::Generated files are out of date. Run `npm run build` and `npm run toc` and commit the result.'
             exit 1
           fi
 

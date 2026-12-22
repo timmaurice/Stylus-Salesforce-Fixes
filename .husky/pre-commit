@@ -1,5 +1,12 @@
-npx lint-staged
-npm run prebuild
+# The steps below read and re-stage these files, so unstaged edits would end up in the commit
+files='style.styl README.md CHANGELOG.md'
+if ! git diff --quiet -- $files; then
+  echo "Stage or stash your changes in these files first: $files" >&2
+  exit 1
+fi
 npm run build
 npm run verify
-git update-index --again
+npm run toc
+# Only staged files, so unrelated work in progress cannot block a commit. CI checks everything.
+git diff --cached --name-only --diff-filter=d -z | xargs -0 -r prettier --check --ignore-unknown
+git add $files style.user.css

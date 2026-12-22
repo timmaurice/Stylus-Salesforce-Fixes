@@ -47,7 +47,7 @@ let metaBad = false;
 for (const v of vars) {
   if (v.type === 'color' && !LITERAL_COLOR.test(v.default)) {
     console.error(`FAIL: @var color ${v.name} default "${v.default}" is not a literal colour.`);
-    console.error('      Stylus rejects this at install time. Derive it in the body via s(\'...\') instead.');
+    console.error("      Stylus rejects this at install time. Derive it in the body via s('...') instead.");
     metaBad = true;
   }
   if (v.type === 'checkbox' && !/^[01]$/.test(v.default)) {
@@ -73,7 +73,13 @@ const scenarios = [
   {
     name: 'defaults, monospace on',
     overrides: { 'apply-monospace-styles': 1 },
-    expect: ['@-moz-document', '.data2Col'],
+    expect: [
+      'domain("my.salesforce-setup.com")',
+      // Single line breaks in validation rules
+      'tbody:has(#Active_chkbox) .data2Col br',
+      // No empty lines in list tables
+      '.data2Col:not(:has(.dataCell))',
+    ],
   },
   {
     // A non-default color proves nothing baked the default in at build time, which is the
@@ -94,7 +100,12 @@ const scenarios = [
       css = await render(`${preamble}\n${body}`);
     } catch (err) {
       console.error(`FAIL [${s.name}]: stage-2 compile threw`);
-      console.error(String(err.message || err).split('\n').slice(0, 8).join('\n'));
+      console.error(
+        String(err.message || err)
+          .split('\n')
+          .slice(0, 8)
+          .join('\n'),
+      );
       failed = true;
       continue;
     }
