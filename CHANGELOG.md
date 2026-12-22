@@ -4,7 +4,7 @@ All notable changes to this project will be documented in this file. See [standa
 
 <!-- toc -->
 
-- [Unreleased](#unreleased)
+- [1.0.8 - 2026-12-22](#108---2026-12-22)
 - [1.0.7 - 2026-08-19](#107---2026-08-19)
 - [1.0.6 - 2025-08-11](#106---2025-08-11)
 - [1.0.5 - 2025-05-19](#105---2025-05-19)
@@ -17,7 +17,7 @@ All notable changes to this project will be documented in this file. See [standa
 
 <!-- tocstop -->
 
-### Unreleased
+### 1.0.8 - 2026-12-22
 
 - Fixed doubled line breaks in validation rule formulas and descriptions.
 - Fixed help text overlapping the functions column in the validation rule editor.
