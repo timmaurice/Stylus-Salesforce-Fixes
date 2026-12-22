@@ -2,18 +2,16 @@
   "name": "stylus-salesforce-fixes",
   "version": "1.0.7",
   "description": "A stylus css salesforce overwrite that fix things",
-  "main": "style.css",
   "scripts": {
     "build": "npm run format && stylus style.styl -o style.user.css",
     "format": "stylus-supremacy format ./style.styl -r --options ./.stylintrc",
+    "lint": "prettier --check .",
+    "lint:fix": "prettier --write .",
     "prebuild": "node scripts/version.js",
     "prepare": "husky",
     "toc": "markdown-toc -i README.md && markdown-toc -i CHANGELOG.md",
     "verify": "node scripts/verify-usercss.js",
     "watch": "stylus -w style.styl -o style.user.css"
-  },
-  "lint-staged": {
-    "*.md": "markdown-toc -i"
   },
   "engines": {
     "node": ">=20"
@@ -34,9 +32,9 @@
   "homepage": "https://github.com/timmaurice/Stylus-Salesforce-Fixes#readme",
   "devDependencies": {
     "husky": "^9.1.7",
-    "lint-staged": "^16.4.0",
     "markdown-toc": "^1.2.0",
+    "prettier": "^3.10.3",
     "stylus": "^0.64.0",
-    "stylus-supremacy": "^4.0.0"
+    "stylus-supremacy": "^5.0.3"
   }
 }

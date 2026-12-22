@@ -20,7 +20,7 @@ s('color-primary-light = lighten(color-primary, 65%)')
 // Emitted verbatim so Stylus derives it after substituting color-primary;
 // an @var default cannot call functions. Comments must stay below this line,
 // the formatter hoists and then drops ones placed above it.
-@-moz-document domain("lightning.force.com"), domain("sandbox.my.salesforce.com"), domain("sandbox.my.salesforce-setup.com"), domain("my.salesforce.com")
+@-moz-document domain("lightning.force.com"), domain("my.salesforce.com"), domain("my.salesforce-setup.com")
 	/*
 	 * =================================================================
 	 * Lightning Experience Styles
@@ -54,6 +54,16 @@ s('color-primary-light = lighten(color-primary, 65%)')
 			padding: 0.375rem 0
 			width: 100%
 
+	// Compact rows in Object Manager lists
+	.uiVirtualDataGrid tbody
+		td
+			padding-bottom: 0.25rem
+			padding-top: 0.25rem
+
+		.objectManagerVirtualActionMenu .slds-button
+			height: 1.5rem
+			width: 1.5rem
+
 	/*
 	 * =================================================================
 	 * Salesforce Classic Styles
@@ -64,6 +74,7 @@ s('color-primary-light = lighten(color-primary, 65%)')
 	tbody:has([id^='MonitorDeploymentsPage']),
 	tbody:has([id^='DeploymentSettingsPage']),
 	tbody:has([id^='listSandbox'])
+		// Keep one line per entry in these lists, even if the table gets wider
 		.dataCell
 			white-space: nowrap
 
@@ -71,6 +82,11 @@ s('color-primary-light = lighten(color-primary, 65%)')
 		text-overflow: unset
 		user-select: all
 		white-space: normal
+
+	// Formula editors grow with their content; min-height keeps manual resizing possible
+	textarea.FormulaText
+		field-sizing: content
+		min-height: fit-content
 
 	/*
 	 * =================================================================
@@ -80,15 +96,27 @@ s('color-primary-light = lighten(color-primary, 65%)')
 	s('	/* BEGIN: Shows text areas monospace conditionally */
 	if apply-monospace-styles {')
 
+	// Not on edit pages: wider monospace help text would overlap the neighbouring column
 	.dataCell,
-	.bPageBlock .detailList tr.detailRow td,
-	.data2Col,
+	body:not(.editPage) .bPageBlock .detailList tr.detailRow td,
+	body:not(.editPage) .data2Col,
 	[slot='outputField'],
 	lightning-formatted-text[data-output-element-id='output-field']
 		font-family: monospace-font-family
 		font-size: monospace-font-size
 		line-height: monospace-line-height
+
+	// Not list cells or their wrappers: their markup whitespace would show up as empty lines.
+	body:not(.editPage) .bPageBlock .detailList tr.detailRow td:not(.dataCell):not(:has(.dataCell)),
+	body:not(.editPage) .data2Col:not(:has(.dataCell)),
+	[slot='outputField'],
+	lightning-formatted-text[data-output-element-id='output-field']
 		white-space: break-spaces
+
+	// Validation rules render "\n<br>", which break-spaces shows as two line breaks.
+	// Scoped, because formula fields use a lone <br> that must stay.
+	tbody:has(#Active_chkbox) .data2Col br
+		display: none
 
 	s('	}
 	/* END: Shows text areas monospace conditionally */')
