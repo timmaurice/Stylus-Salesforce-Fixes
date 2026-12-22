@@ -1,6 +1,6 @@
 {
   "name": "stylus-salesforce-fixes",
-  "version": "1.0.7",
+  "version": "1.0.8",
   "description": "A stylus css salesforce overwrite that fix things",
   "scripts": {
     "build": "npm run format && stylus style.styl -o style.user.css",
