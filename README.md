@@ -18,7 +18,7 @@ A **Stylus** CSS extension that improves the Salesforce UI by fixing various usa
 ## Installation
 
 - Add the chrome extension [Stylus](https://chromewebstore.google.com/detail/stylus/clngdbkpkpeebahjckkjfobafhncgmne) to your browser
-- Install the overwrite theme via [UserStyles.world](https://userstyles.world/style/16934/salesforce-overwrite).
+- Install the overwrite theme via [UserStyles.world](https://userstyles.world/style/16934/stylus-salesforce-overwrite).
 
 ## Features
 
