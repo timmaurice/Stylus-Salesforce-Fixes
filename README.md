@@ -5,6 +5,8 @@
 
 A **Stylus** CSS extension that improves the Salesforce UI by fixing various usability issues.
 
+![Before and after: the validation rule formula keeps its indentation in a monospace font, and the whole row in the Setup menu is clickable](assets/preview.png)
+
 <!-- toc -->
 
 - [Installation](#installation)
